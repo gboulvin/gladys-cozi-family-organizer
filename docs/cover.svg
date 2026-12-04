@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#fff4e6"/>
+  <rect x="0" y="0" width="800" height="534" fill="#f58a1f" opacity="0.12"/>
+  <g transform="translate(250,70)">
+    <rect x="0" y="0" width="300" height="280" rx="28" fill="#ffffff" stroke="#f58a1f" stroke-width="8"/>
+    <path d="M0 56 Q0 0 56 0 H244 Q300 0 300 56 V80 H0 Z" fill="#f58a1f"/>
+    <rect x="70" y="-22" width="22" height="52" rx="11" fill="#c2600a"/>
+    <rect x="208" y="-22" width="22" height="52" rx="11" fill="#c2600a"/>
+    <g fill="#ffd9a8">
+      <rect x="32" y="108" width="48" height="36" rx="8"/><rect x="100" y="108" width="48" height="36" rx="8"/>
+      <rect x="168" y="108" width="48" height="36" rx="8"/><rect x="32" y="164" width="48" height="36" rx="8"/>
+      <rect x="168" y="164" width="48" height="36" rx="8"/><rect x="32" y="220" width="48" height="36" rx="8"/>
+      <rect x="100" y="220" width="48" height="36" rx="8"/>
+    </g>
+    <rect x="100" y="164" width="48" height="36" rx="8" fill="#2fa36b"/>
+    <path d="M112 182 l9 9 l17 -19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="258" cy="236" r="26" fill="#f58a1f"/>
+    <path d="M258 222 v16 M258 238 l10 6" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="400" y="430" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="64" fill="#8a3f00">Cozi Family</text>
+  <text x="400" y="490" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="48" fill="#c2600a">Organizer</text>
+</svg>
