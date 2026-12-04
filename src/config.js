@@ -1,45 +1,28 @@
-// -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
-// -----------------------------------------------------------------------------
+// Integration-level configuration (manifest `config_schema`). The per-user
+// Cozi credentials live in the `account_schema`, read with getCalendarAccounts.
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
+// Must stay consistent with the `default` values of the manifest.
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  // Minutes between two syncs of every enabled account.
+  sync_interval_minutes: 30,
 };
 
+export const MIN_SYNC_INTERVAL_MINUTES = 15;
+export const MAX_SYNC_INTERVAL_MINUTES = 1440;
+
 /**
- * Merge the user config with the defaults.
+ * Merge the config with the defaults and clamp the interval, so the rest of
+ * the code never deals with `undefined` or a string from a form.
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
+  const asked = Number(raw.sync_interval_minutes ?? DEFAULT_CONFIG.sync_interval_minutes);
+  const minutes = Number.isFinite(asked) ? asked : DEFAULT_CONFIG.sync_interval_minutes;
   return {
     ...DEFAULT_CONFIG,
-    ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    sync_interval_minutes: Math.min(
+      MAX_SYNC_INTERVAL_MINUTES,
+      Math.max(MIN_SYNC_INTERVAL_MINUTES, minutes),
+    ),
   };
 }

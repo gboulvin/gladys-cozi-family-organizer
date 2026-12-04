@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Cozi Family Organizer integration, created from the Gladys JavaScript template.
+- Calendar integration (`type: "calendar"`): each user who enables it gets a read-only `Cozi` calendar (last month and next 12 months of appointments), refreshed every 30 minutes by default (`sync_interval_minutes`).
+- Per-user account form: Cozi email, password (secret) and optional time zone.
+- Descriptions, labels and user documentation in English, French, German and Spanish.
+- Cover image drawn for the integration.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, Open-Meteo weather driver, scene triggers/actions and widget, with their manifest entries, tests and documentation (they do not apply to a calendar integration).
 
 [Unreleased]: https://github.com/gboulvin/gladys-cozi-family-organizer/commits/main

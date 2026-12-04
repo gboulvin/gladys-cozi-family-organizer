@@ -1,6 +1,6 @@
 # Cozi Family Organizer
 
-Calendrier familial
+Syncs your Cozi family calendar into Gladys (read-only, cloud).
 
 _Intégration Cozi Family Organizer pour Gladys Assistant._
 

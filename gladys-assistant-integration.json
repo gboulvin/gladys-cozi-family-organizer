@@ -1,179 +1,98 @@
 {
   "manifest_version": 1,
-  "type": "device",
+  "type": "calendar",
   "name": "Cozi Family Organizer",
   "description": {
-    "en": "Calendrier familial",
-    "fr": "Intégration Cozi Family Organizer pour Gladys Assistant.",
-    "de": "Cozi Family Organizer-Integration für Gladys Assistant.",
-    "es": "Integración de Cozi Family Organizer para Gladys Assistant."
+    "en": "Sync your Cozi family calendar into Gladys, read-only.",
+    "fr": "Synchronise votre calendrier familial Cozi dans Gladys, en lecture seule.",
+    "de": "Synchronisiert Ihren Cozi-Familienkalender mit Gladys (nur Lesezugriff).",
+    "es": "Sincroniza tu calendario familiar de Cozi con Gladys, en solo lectura."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-cozi-family-organizer:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-cozi-family-organizer/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
-      "key": "intro",
-      "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
-      },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
-    },
-    {
-      "key": "latitude",
+      "key": "sync_interval_minutes",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Sync interval (minutes)",
+        "fr": "Intervalle de synchronisation (minutes)",
+        "de": "Synchronisierungsintervall (Minuten)",
+        "es": "Intervalo de sincronización (minutos)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Cozi calendars are read, between 15 minutes and 24 hours.",
+        "fr": "Fréquence de lecture des calendriers Cozi, de 15 minutes à 24 heures.",
+        "de": "Wie oft die Cozi-Kalender gelesen werden, zwischen 15 Minuten und 24 Stunden.",
+        "es": "Frecuencia de lectura de los calendarios de Cozi, de 15 minutos a 24 horas."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 30,
+      "min": 15,
+      "max": 1440
     }
   ],
-  "actions": [
+  "account_schema": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Cozi email",
+        "fr": "E-mail Cozi",
+        "de": "Cozi-E-Mail",
+        "es": "Correo de Cozi"
+      },
+      "description": {
+        "en": "The email address of your Cozi account.",
+        "fr": "L'adresse e-mail de votre compte Cozi.",
+        "de": "Die E-Mail-Adresse Ihres Cozi-Kontos.",
+        "es": "La dirección de correo de su cuenta de Cozi."
+      },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Cozi password",
+        "fr": "Mot de passe Cozi",
+        "de": "Cozi-Passwort",
+        "es": "Contraseña de Cozi"
       },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
-        {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
-        }
-      ]
-    }
-  ],
-  "scene_actions": [
+      "required": true
+    },
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "timezone",
+      "type": "string",
+      "label": {
+        "en": "Time zone",
+        "fr": "Fuseau horaire",
+        "de": "Zeitzone",
+        "es": "Zona horaria"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
-        }
-      ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Zone of your Cozi times (IANA name). Empty: the server's zone.",
+        "fr": "Fuseau des heures Cozi (nom IANA). Vide : celui du serveur.",
+        "de": "Zone Ihrer Cozi-Zeiten (IANA-Name). Leer: die des Servers.",
+        "es": "Zona de las horas de Cozi (nombre IANA). Vacío: la del servidor."
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "placeholder": {
+        "en": "e.g. Europe/Paris",
+        "fr": "ex. Europe/Paris",
+        "de": "z. B. Europe/Berlin",
+        "es": "p. ej. Europe/Madrid"
+      },
+      "required": false
     }
   ]
 }

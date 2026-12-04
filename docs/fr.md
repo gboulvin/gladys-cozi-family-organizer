@@ -1,6 +1,6 @@
 # Cozi Family Organizer
 
-Intégration Cozi Family Organizer pour Gladys Assistant.
+Synchronise votre calendrier familial [Cozi](https://www.cozi.com) dans Gladys. Lecture seule : Gladys n'écrit jamais dans Cozi.
 
 ## Installation
 
@@ -10,12 +10,23 @@ Intégration Cozi Family Organizer pour Gladys Assistant.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Chaque utilisateur active l'intégration pour lui-même, dans le bloc **Mes calendriers** de sa page, et renseigne :
+
+- **E-mail Cozi** et **Mot de passe Cozi** : votre compte Cozi (le mot de passe est stocké comme un secret) ;
+- **Fuseau horaire** (facultatif, ex. `Europe/Paris`) : le fuseau des heures Cozi. Vide : celui du serveur.
+
+Le réglage **Intervalle de synchronisation** (de 15 minutes à 24 heures, 30 par défaut) fixe la fréquence de lecture de Cozi.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+L'intégration crée un calendrier **Cozi** par utilisateur : le mois dernier et les 12 mois à venir. Un nouveau calendrier est privé ; son interrupteur **sync** permet de l'ignorer et son interrupteur **partagé** de le montrer au foyer et à vos scènes. Tout apparaît dans la vue calendrier de Gladys, dans le déclencheur de scène `calendar.event-is-coming` et pour l'assistant. Un rendez-vous sans heure devient un événement sur la journée.
+
+Remarques :
+
+- Cozi ne publie pas d'API officielle : l'intégration utilise les points d'accès des applications Cozi, qui peuvent changer sans préavis.
+- Seuls les rendez-vous sont synchronisés, pas les listes ni la liste de courses.
+- Vos identifiants ne sont envoyés qu'à Cozi.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-cozi-family-organizer/issues).
+Une question ou un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-cozi-family-organizer/issues).
