@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - First version of the Cozi Family Organizer integration, created from the Gladys JavaScript template.
@@ -26,4 +28,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, Open-Meteo weather driver, scene triggers/actions and widget, with their manifest entries, tests and documentation (they do not apply to a calendar integration).
 
-[Unreleased]: https://github.com/gboulvin/gladys-cozi-family-organizer/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-cozi-family-organizer/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-cozi-family-organizer/releases/tag/v1.1.0
