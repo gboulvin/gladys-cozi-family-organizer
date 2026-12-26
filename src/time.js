@@ -1,17 +1,34 @@
 // Cozi stores local wall-clock times ("2026-08-14" + "09:30") without a zone,
 // Gladys wants instants: convert with the user's zone, using Intl only.
 
+// Each Intl.DateTimeFormat holds native ICU memory the garbage collector does
+// not see: building one per event at every sync makes the container grow until
+// it is killed. Build one per zone and reuse it. An unknown zone still throws
+// (and is not cached).
+const partsFormats = new Map();
+
+function partsFormat(timeZone) {
+  let format = partsFormats.get(timeZone);
+  if (!format) {
+    format = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric',
+    });
+    partsFormats.set(timeZone, format);
+  }
+  return format;
+}
+
+let systemTimeZone;
+
 function offsetAt(timestamp, timeZone) {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone,
-    hourCycle: 'h23',
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: 'numeric',
-    second: 'numeric',
-  }).formatToParts(new Date(timestamp));
+  const parts = partsFormat(timeZone).formatToParts(new Date(timestamp));
   const get = (type) => Number(parts.find((p) => p.type === type).value);
   const asUtc = Date.UTC(
     get('year'),
@@ -27,7 +44,7 @@ function offsetAt(timestamp, timeZone) {
 /** True when the name is an IANA zone this runtime knows. */
 export function isValidTimeZone(timeZone) {
   try {
-    new Intl.DateTimeFormat('en-US', { timeZone });
+    partsFormat(timeZone);
     return true;
   } catch {
     return false;
@@ -39,7 +56,9 @@ export function resolveTimeZone(timeZone) {
   if (typeof timeZone === 'string' && isValidTimeZone(timeZone.trim())) {
     return timeZone.trim();
   }
-  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  // The container's zone does not change while it runs: read it once.
+  systemTimeZone ??= Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return systemTimeZone;
 }
 
 /**
